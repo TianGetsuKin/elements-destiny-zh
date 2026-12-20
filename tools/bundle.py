@@ -28,11 +28,12 @@ def package(dest):
     intro="""《元素命运》简体中文修订补丁 r22
 适用 Steam Windows 64 位 Build 27300167。
 
-把压缩包解压，在新版 Edge、Chrome 或 Firefox 中打开 Elements_Destiny_r22.html。
-从 aaaewawea 的 B 站原帖取得 0.4 覆盖版 ZIP。无需先装进游戏，不要解压或重新打包 0.4。
-https://www.bilibili.com/video/BV1y2ChzWEJC/
+只玩简体中文，直接下载下面的 r22 覆盖包，解压后按包内说明安装即可。
+https://github.com/TianGetsuKin/elements-destiny-zh/releases/download/r22/Elements_Destiny_r22_Chinese_Overlay_Build27300167.zip
 
-中文覆盖版只需要上述 ZIP。三语言测试版另需两个依赖文件，页面附对应官方链接。
+要做三语言安装包或从原 0.4 升级，可在新版 Edge、Chrome 或 Firefox 中打开解压后的 Elements_Destiny_r22.html。
+三语言版可以使用上方下载的 r22 ZIP，或已有的 aaaewawea 0.4 覆盖版 ZIP，另需两个官方依赖。升级旧版只需 0.4 ZIP。请保持所选文件原样。
+感谢原作者 aaaewawea。原帖 https://www.bilibili.com/video/BV1y2ChzWEJC/
 选择文件后点「合成安装包」，校验通过后点「保存 ZIP」。整个合成过程在本地进行，不上传文件。
 请备份游戏与存档。两种版本只装一种，安装和还原方法见生成的压缩包与合成器内说明。
 r22 已核对生成文件，未实机验证，完整改动与测试范围见项目页。

@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src data:; connect-src 'none'; base-uri 'none'; object-src 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
-<title>元素命运 · r22 中文补丁合成器</title>
+<title>元素命运 · r22 中文补丁下载</title>
 <link rel="icon" href="data:,">
 <link rel="stylesheet" href="screen.css">
 </head>
@@ -40,24 +40,38 @@
  <div class="build">
    <strong>Steam · Windows 64 位</strong>
    <span class="num">Build 27300167</span>
-   <details><summary>在哪看版本？</summary><p>在 Steam 库右键游戏，打开「属性 → 更新」，核对构建编号。不同构建请先别安装。这里仅检查你选择的补丁包。</p></details>
+   <details><summary>在哪看版本？</summary><p>在 Steam 库右键游戏，打开「属性 → 更新」，核对构建编号。不同构建请先别安装。补丁不会自动检查游戏目录。</p></details>
  </div>
+ <section class="card download" aria-labelledby="dl-title">
+  <div class="dl-block">
+   <div><h2 id="dl-title">简体中文覆盖版</h2><p>只需一个 ZIP，无需原补丁或插件。</p></div>
+   <a id="direct" href="https://github.com/TianGetsuKin/elements-destiny-zh/releases/download/r22/Elements_Destiny_r22_Chinese_Overlay_Build27300167.zip">下载覆盖版 <small>109.4 MiB</small> ↓</a>
+  </div>
+  <ol>
+   <li>退出游戏，备份存档和原版 <code>Elements Destiny_Data</code>。</li>
+   <li>解压后打开「覆盖到游戏目录」，把里面的文件夹复制到 <code>Elements Destiny.exe</code> 旁边，合并并替换同名文件。</li>
+   <li>在 <b>System → General → Language</b> 选 <b>English</b>。</li>
+  </ol>
+  <div class="dl-more"><a href="https://github.com/TianGetsuKin/elements-destiny-zh/blob/main/VERIFY.md">核对 SHA-256 ↗</a><a href="https://github.com/TianGetsuKin/elements-destiny-zh#还原与反馈">还原与反馈 ↗</a></div>
+ </section>
+ <details id="tools" class="extras">
+  <summary>可选工具 · 三语言测试版 / 已有 0.4 升级</summary>
  <section class="card">
   <fieldset id="opts">
    <legend><span class="step">1</span>选择装法</legend>
    <div class="switch">
-    <label><input type="radio" name="edition" value="zh" checked><span><b>中文覆盖版</b><em>只需 0.4 原包 · 游戏内选 English</em></span></label>
+    <label><input type="radio" name="edition" value="zh" checked><span><b>升级旧覆盖包</b><em>已有 0.4 可在本地生成 r22</em></span></label>
     <label><input type="radio" name="edition" value="tri"><span><b>三语言测试版</b><em>另需两份依赖 · 中英德切换</em></span></label>
    </div>
   </fieldset>
   <fieldset id="files">
    <legend><span class="step">2</span>选择原始压缩包</legend>
-   <p class="meta">无需解压，也不用先安装。文件只在本机读取，合成时不会联网。</p>
+   <p class="meta">三语言版可直接用上方的 r22 ZIP。已有 0.4 的玩家也可以选原包。无需先解压，合成全程在本机完成。</p>
    <div class="inputs">
     <div class="row">
-     <a href="https://www.bilibili.com/video/BV1y2ChzWEJC/" target="_blank" rel="noopener noreferrer">取原作者 0.4 覆盖版 ↗</a>
-     <span class="hint">原视频简介 · 约 100 MB</span>
-     <label class="pick"><input type="file" id="base" accept=".zip" aria-label="选择原作者的 0.4 覆盖版 ZIP"><span class="badge" aria-hidden="true">+</span><span class="filename">选择或拖入 ZIP</span></label>
+     <a href="https://github.com/TianGetsuKin/elements-destiny-zh/releases/download/r22/Elements_Destiny_r22_Chinese_Overlay_Build27300167.zip">r22 覆盖版 ↓</a>
+     <span class="hint">也可使用原 0.4 覆盖版</span>
+     <label class="pick"><input type="file" id="base" accept=".zip" aria-label="选择 r22 或 0.4 覆盖包 ZIP"><span class="badge" aria-hidden="true">+</span><span class="filename">选择或拖入 ZIP</span></label>
     </div>
     <div class="row" hidden>
      <a href="https://builds.bepinex.dev/projects/bepinex_be/793/BepInEx-Unity.IL2CPP-win-x64-6.0.0-be.793%2Bdbc82f0.zip" target="_blank" rel="noopener noreferrer">取 BepInEx 793 ↗</a>
@@ -87,8 +101,9 @@
    <details><summary>安装、还原与 Steam Deck 说明</summary><pre id="manual"></pre></details>
    <p class="tip">已校验生成文件。r22 暂未实机验证，建议先备份存档。</p>
  </section>
+ </details>
 </main>
-<footer class="frame"><a href="https://www.bilibili.com/video/BV1y2ChzWEJC/" target="_blank" rel="noopener noreferrer">原作者发布页 ↗</a><a href="https://github.com/TianGetsuKin/elements-destiny-zh/releases/tag/r22" target="_blank" rel="noopener noreferrer">离线版 ↗</a><a href="https://github.com/TianGetsuKin/elements-destiny-zh/issues" target="_blank" rel="noopener noreferrer">反馈问题 ↗</a></footer>
+<footer class="frame"><a href="https://www.bilibili.com/video/BV1y2ChzWEJC/" target="_blank" rel="noopener noreferrer">原作者发布页 ↗</a><a href="https://github.com/TianGetsuKin/elements-destiny-zh/releases/tag/r22" target="_blank" rel="noopener noreferrer">版本记录 ↗</a><a href="https://github.com/TianGetsuKin/elements-destiny-zh/issues" target="_blank" rel="noopener noreferrer">反馈问题 ↗</a></footer>
 <script src="patch-data.js"></script>
 <script src="notes.js"></script>
 <script src="engine.js"></script>

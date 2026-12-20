@@ -2,7 +2,13 @@
 
 返回 [使用说明](README.md)。本页适用于 r22 · Steam Windows Build 27300167。校订号与原作者补丁 0.4 分开记录。
 
-## 需要的压缩包
+## 直接安装
+
+[下载 r22 中文覆盖版](https://github.com/TianGetsuKin/elements-destiny-zh/releases/download/r22/Elements_Destiny_r22_Chinese_Overlay_Build27300167.zip)，文件名含 `Chinese_Overlay`，大小为 114,704,840 字节。只用中文时仅下载这一份即可。
+
+SHA-256 为 `b8370b84167bd451d4ab040b4eeabe3435e95aef6276984f33f1b9b6ef5be2db`。这个 ZIP 与下表工具生成的中文覆盖版逐字节相同。已在对应构建的独立文件副本完成安装、回读、恢复，覆盖后的 40 个文件全部匹配 r22，恢复后的 40 个文件全部匹配原版。这项检查未启动游戏。
+
+## 三语言测试版与旧包升级工具的输入
 
 | 文件 | 字节 | SHA-256 |
 | --- | ---: | --- |
@@ -10,7 +16,7 @@
 | [BepInEx 6.0.0-be.793+dbc82f0，Unity IL2CPP win-x64](https://builds.bepinex.dev/projects/bepinex_be) | 34339235 | `5b63d7d0e92a2448ccd13b738ff95ff1cc1026c6d718555d4df8e6c824953ac4` |
 | [Unity 基础库 6000.0.77](https://unity.bepinex.dev/libraries/6000.0.77.zip) | 2464344 | `3f5d573f7187aabbc7d051562a86a7638a1d1c96d4a4db1109e4912390ecece1` |
 
-后两项仅三语言测试版需要。原包若更新，请等待对应修订，重新压缩也会改变校验值。
+网页工具能读取 r22 直接覆盖版，或上表第一项，任选一个。后两项仅三语言测试版需要。旧版离线合成器仍使用原 0.4 输入。请勿自行重新打包，校验值会改变。
 
 ## 浏览器生成的安装包
 

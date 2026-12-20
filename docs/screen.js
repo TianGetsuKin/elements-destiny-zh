@@ -31,7 +31,7 @@
     for(const field of fields){
       const row=field.closest('.row'), box=field.parentElement, file=files[field.id];
       row.hidden=field!==base&&!tri;
-      const bad=!!file && file.size!==ED_PATCH.sources[field.id].length;
+      const bad=!!file && file.size!==ED_PATCH.sources[field.id].length && !(field===base&&file.size===ED_PATCH.overlay.source.length);
       if(!row.hidden){
         if(!file)missing++;
         else if(bad&&!wrong)wrong=field;
@@ -43,8 +43,8 @@
       box.querySelector('.badge').textContent=file?(bad?'!':'✓'):'+';
     }
     button.disabled=!!(missing||wrong);
-    if(wrong) text(({base:'0.4 覆盖版',loader:'BepInEx',libs:'Unity 基础库'})[wrong.id]+' 大小不匹配。请重新选择指定的原始 ZIP。',true);
-    else if(missing) text(tri?'还需选择 '+missing+' 份文件。':'请先选择原作者的 ZIP。');
+    if(wrong) text(({base:'r22 或 0.4 覆盖版',loader:'BepInEx',libs:'Unity 基础库'})[wrong.id]+' 大小不匹配。请重新选择指定的原始 ZIP。',true);
+    else if(missing) text(tri?'还需选择 '+missing+' 份文件。':'请先选择已有的覆盖包。');
     else text('文件已选好。合成时会核对 SHA-256。');
   }
   for(const field of fields) {
@@ -92,3 +92,14 @@
   window.addEventListener('pagehide',e=>{if(!e.persisted)revoke();});
   sync();
 })();
+// Route links to the optional multilingual pack without opening it for direct installs.
+function showToolsFromLink(){
+  if (location.hash!=='#tools') return;
+  const panel=document.getElementById('tools');
+  panel.open=true;
+  const choice=panel.querySelector('[value=tri]');
+  if (!choice.checked) choice.click();
+  panel.scrollIntoView({block:'start'});
+}
+window.addEventListener('hashchange',showToolsFromLink);
+showToolsFromLink();

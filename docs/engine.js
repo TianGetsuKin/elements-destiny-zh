@@ -183,23 +183,43 @@ const PatchKit = (() => {
     check(supported(),'请用新版 Edge、Chrome 或 Firefox 打开此文件。应用内预览可能不支持本地合成。');
     const data=ED_PATCH, tri=mode==='tri';
     check(tri || mode==='zh');
-    const names={base:'0.4 覆盖版',loader:'BepInEx',libs:'Unity 基础库'};
+    const fromOverlay=files.base?.size===data.overlay.source.length;
+    const withOffset=item=>fromOverlay && item.source==='base'
+      ? {...item,packed:data.overlay.index[item.path]} : item;
+    const names={base:fromOverlay?'r22 直接覆盖版':'0.4 覆盖版',loader:'BepInEx',libs:'Unity 基础库'};
     const plan=data.sets[mode];
     for (const [i,key] of (tri?['base','loader','libs']:['base']).entries()) {
       inform(4+6*i,'正在核对'+names[key]+'的版本');
-      await checkFile(files[key],data.sources[key],names[key]);
+      await checkFile(files[key],fromOverlay&&key==='base'?data.overlay.source:data.sources[key],names[key]);
+    }
+    // The release overlay already is the exact output of the Chinese build.
+    if (fromOverlay && !tri) {
+      inform(100,'这份覆盖包已经可以直接安装');
+      return {blob:files.base,name:'Elements_Destiny_r22_Chinese_Overlay_Build27300167.zip'};
     }
     const rebuilt = new Map();
     async function apply(key) {
       if (rebuilt.has(key)) return rebuilt.get(key);
       const part=data.changes[key];
-      const old=part.base.startsWith('zh:')?await apply(part.base):await read(data.input[part.base],files);
+      if (fromOverlay && key.startsWith('zh:')) {
+        const ready=await read(withOffset({...part,source:'base'}),files);
+        rebuilt.set(key,ready);
+        return ready;
+      }
+      let old;
+      if (part.base.startsWith('zh:')) old=await apply(part.base);
+      else if(fromOverlay){
+        // Catalog deltas start at the revised catalog, not the 0.4 catalog.
+        const path=part.base;
+        check(Object.hasOwn(data.overlay.ops,path));
+        old=await read(withOffset({...data.changes['zh:'+path],source:'base'}),files);
+      } else old=await read(data.input[part.base],files);
       let out;
       if (part.unity) {
         const u=part.unity;
         const raw=await change(unpack(old,u),part.ops,u.target);
         out=await repack(raw,u,part.length);
-      } else out=await change(old,part.ops,part.length);
+      } else out=await change(old,fromOverlay?data.overlay.ops[part.base]:part.ops,part.length);
       check(out.length===part.length && await sha(out)===part.sha && crc(out)===part.crc,
             '生成的文件与 r22 不一致，已停止。请从项目页重新下载合成页。');
       rebuilt.set(key,out);
@@ -224,13 +244,13 @@ const PatchKit = (() => {
         check(bytes.length===item.length && await sha(bytes)===item.sha && crc(bytes)===item.crc);
         blob=new Blob([bytes]);
       } else {
-        item=row; blob=packed(item,files); meth=item.packed[2];
+        item=withOffset(row); blob=packed(item,files); meth=item.packed[2];
       }
       digest[item.path]=item.sha;
       zip.add('覆盖到游戏目录/'+item.path,blob,meth,item.length,item.crc);
     }
     check(Object.keys(digest).length===(tri?270:40) && (!tri||data.keep.every(n=>!digest[n])));
-    const lic=data.license;
+    const lic=withOffset(data.license);
     zip.add(lic.path,packed(lic,files),lic.packed[2],lic.length,lic.crc);
     zip.text('补丁使用说明.txt','\ufeff'+ED_GUIDE[mode].replace(/\r?\n/g,'\r\n'));
     zip.text('SHA256.json',JSON.stringify({build:data.build,revision:data.revision,mode,

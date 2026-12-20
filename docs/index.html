@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src data:; connect-src 'none'; base-uri 'none'; object-src 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<title>元素命运 · r22 中文补丁合成器</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="screen.css">
+</head>
+<body>
+<header>
+<div class="hero frame">
+ <nav aria-label="项目导航">
+  <span class="maker"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 1 27 16 16 31 5 16Z M1 16H31 M16 1V31 M5 16 16 11 27 16 16 21Z"/></svg>TianGetsuKin</span>
+  <a href="https://github.com/TianGetsuKin/elements-destiny-zh" target="_blank" rel="noopener noreferrer">项目说明 <span aria-hidden="true">↗</span></a>
+ </nav>
+ <svg class="peaks" viewBox="0 0 530 190" fill="none" aria-hidden="true">
+  <g stroke="currentColor" stroke-width="1.3">
+   <circle cx="311" cy="115" r="99" opacity=".34"/><circle cx="311" cy="115" r="83" opacity=".35"/>
+   <path opacity=".38" d="M166 115H475M311 0V139M231 36 385 190M391 36 226 190M283 20 311 9 339 20"/>
+   <path fill="#e8c380" d="M311 28l6 30 18 7-18 7-6 30-6-30-18-7 18-7Z"/>
+   <path d="m240 55 3 10 8 3-8 3-3 10-3-10-8-3 8-3Zm176-11v18m-9-9h18M156 82v11m-5-6h10m202-45v12m-6-6h12M205 11v11m-5-6h10M480 71v12m-6-6h12"/>
+  </g>
+  <path fill="#47685d" d="m0 182 86-54 32 12 38-37 63 26 42-41 35 28 85-45 42 53 46-31 57 58v39H0Z"/>
+  <path fill="#23504e" d="m0 190 114-37 76-48 57 23 66-28 45 31 17-26 35-18 54 50 66 22v31Z"/>
+  <path stroke="#d0b884" stroke-width="1.4" d="m119 150 71-45 57 23 66-28 45 31 17-26 35-18 54 50 37 12M260 88l36 28 85-45 18 22M240 128l-26 13-38 49M345 123l-48 36"/>
+  <path fill="#173f3e" d="M0 190 86 152l71 14 78-32 38 20 42-43 42 47 39-23 36-2 34 12 64-38v83Z"/>
+  <path fill="#0e3034" d="M0 190 143 171l100-16 42 12 75-15 110 14 60-20v44Z"/>
+ </svg>
+ <div class="intro">
+   <div class="en">ELEMENTS DESTINY <span>r22</span></div>
+   <h1>元素命运<span>中文补丁</span></h1>
+   <p>基于 <a href="https://www.bilibili.com/video/BV1y2ChzWEJC/" target="_blank" rel="noopener noreferrer">aaaewawea 的 0.4 覆盖版 ↗</a> 校订</p>
+ </div>
+</div>
+</header>
+<main class="frame">
+ <div class="build">
+   <strong>Steam · Windows 64 位</strong>
+   <span class="num">Build 27300167</span>
+   <details><summary>在哪看版本？</summary><p>在 Steam 库右键游戏，打开「属性 → 更新」，核对构建编号。不同构建请先别安装。这里仅检查你选择的补丁包。</p></details>
+ </div>
+ <section class="card">
+  <fieldset id="opts">
+   <legend><span class="step">1</span>选择装法</legend>
+   <div class="switch">
+    <label><input type="radio" name="edition" value="zh" checked><span><b>中文覆盖版</b><em>只需 0.4 原包 · 游戏内选 English</em></span></label>
+    <label><input type="radio" name="edition" value="tri"><span><b>三语言测试版</b><em>另需两份依赖 · 中英德切换</em></span></label>
+   </div>
+  </fieldset>
+  <fieldset id="files">
+   <legend><span class="step">2</span>选择原始压缩包</legend>
+   <p class="meta">无需解压，也不用先安装。文件只在本机读取，合成时不会联网。</p>
+   <div class="inputs">
+    <div class="row">
+     <a href="https://www.bilibili.com/video/BV1y2ChzWEJC/" target="_blank" rel="noopener noreferrer">取原作者 0.4 覆盖版 ↗</a>
+     <span class="hint">原视频简介 · 约 100 MB</span>
+     <label class="pick"><input type="file" id="base" accept=".zip" aria-label="选择原作者的 0.4 覆盖版 ZIP"><span class="badge" aria-hidden="true">+</span><span class="filename">选择或拖入 ZIP</span></label>
+    </div>
+    <div class="row" hidden>
+     <a href="https://builds.bepinex.dev/projects/bepinex_be/793/BepInEx-Unity.IL2CPP-win-x64-6.0.0-be.793%2Bdbc82f0.zip" target="_blank" rel="noopener noreferrer">取 BepInEx 793 ↗</a>
+     <span class="hint">官方 IL2CPP · win-x64</span>
+     <label class="pick"><input type="file" id="loader" accept=".zip" aria-label="选择 BepInEx 793 ZIP"><span class="badge" aria-hidden="true">+</span><span class="filename">选择或拖入 ZIP</span></label>
+    </div>
+    <div class="row" hidden>
+     <a href="https://unity.bepinex.dev/libraries/6000.0.77.zip" target="_blank" rel="noopener noreferrer">取 Unity 基础库 ↗</a>
+     <span class="hint">官方 6000.0.77.zip</span>
+     <label class="pick"><input type="file" id="libs" accept=".zip" aria-label="选择 Unity 6000.0.77 ZIP"><span class="badge" aria-hidden="true">+</span><span class="filename">选择或拖入 ZIP</span></label>
+    </div>
+   </div>
+  </fieldset>
+  <div class="make">
+   <progress value="0" max="100" hidden aria-label="合成进度"></progress>
+   <div class="bar">
+    <p id="message" role="status" aria-live="polite">请在浏览器中启用 JavaScript。</p>
+    <button type="button" id="make" disabled>合成安装包</button>
+    <a id="save" hidden>保存 ZIP ↓</a>
+   </div>
+  </div>
+ </section>
+ <section class="install">
+   <h2><span class="step">3</span>合成后怎么装</h2>
+   <p>退出游戏，先备份干净的 <code>Elements Destiny_Data</code>。解压生成的 ZIP，把「覆盖到游戏目录」里的全部内容复制到 <code>Elements Destiny.exe</code> 旁边。两版不能叠装。</p>
+   <p id="modehint">打开 System → General → Language，选 <b>English</b> 即可显示中文。</p>
+   <details><summary>安装、还原与 Steam Deck 说明</summary><pre id="manual"></pre></details>
+   <p class="tip">已校验生成文件。r22 暂未实机验证，建议先备份存档。</p>
+ </section>
+</main>
+<footer class="frame"><a href="https://www.bilibili.com/video/BV1y2ChzWEJC/" target="_blank" rel="noopener noreferrer">原作者发布页 ↗</a><a href="https://github.com/TianGetsuKin/elements-destiny-zh/releases/tag/r22" target="_blank" rel="noopener noreferrer">离线版 ↗</a><a href="https://github.com/TianGetsuKin/elements-destiny-zh/issues" target="_blank" rel="noopener noreferrer">反馈问题 ↗</a></footer>
+<script src="patch-data.js"></script>
+<script src="notes.js"></script>
+<script src="engine.js"></script>
+<script src="screen.js"></script>
+</body></html>

@@ -5,20 +5,20 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; img-src data:; connect-src 'none'; base-uri 'none'; object-src 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
-<title>元素命运 · 1.0.36 简体中文补丁 r24</title>
+<title>元素命运 · 1.0.37 简体中文补丁 r25</title>
 <link rel="icon" href="data:,">
 <link rel="stylesheet" href="screen.css">
 </head>
 <body>
 <header><div class="wrap"><div class="mast"><span>ELEMENTS DESTINY</span><a href="https://github.com/TianGetsuKin/elements-destiny-zh/releases">GitHub ↗</a></div>
-<div class="badge">Steam 1.0.36　/　Build 27547206</div>
+<div class="badge">Steam 1.0.37　/　简体中文 r25</div>
 <h1>元素命运<span>简体中文补丁</span></h1>
 <p>只想玩中文，选覆盖版即可。两个包的译文相同，只需下载一个。</p>
-<a id="primary" class="download" href="https://github.com/TianGetsuKin/elements-destiny-zh/releases/download/r24/Elements_Destiny_r24_Chinese_Overlay_Build27547206.zip"><span>↓ 中文覆盖版（推荐）</span><small>101.1 MiB</small></a>
-<div class="sub">Windows 64 位、Steam Deck（Proton）</div>
-<a id="tools" class="download alt" href="https://github.com/TianGetsuKin/elements-destiny-zh/releases/download/r24/Elements_Destiny_r24_Trilingual_Build27547206.zip"><span>↓ 三语言版（测试）</span><small>130.5 MiB</small></a>
+<a id="primary" class="download" href="https://github.com/TianGetsuKin/elements-destiny-zh/releases/download/r25/Elements_Destiny_1.0.37_r25_Chinese_Overlay.zip"><span>↓ 中文覆盖版（推荐）</span><small>101.1 MiB</small></a>
+<div class="sub">Windows 64 位、Steam Deck（Proton 运行 Windows 版）</div>
+<a id="tools" class="download alt" href="https://github.com/TianGetsuKin/elements-destiny-zh/releases/download/r25/Elements_Destiny_1.0.37_r25_Trilingual_Windows.zip"><span>↓ 三语言版（测试）</span><small>130.5 MiB</small></a>
 <div class="sub">Windows 64 位，可切换简体中文、英语和德语</div>
-<nav><a href="https://github.com/TianGetsuKin/elements-destiny-zh/blob/main/VERIFY.md">文件校验与测试记录</a><a href="https://store.steampowered.com/news/app/1635500/view/1852363463744063">官方更新说明</a></nav>
+<nav><a href="https://github.com/TianGetsuKin/elements-destiny-zh/blob/r25/VERIFY.md">文件校验与测试记录</a><a href="https://store.steampowered.com/news/app/1635500/view/1852363463754847">官方更新说明</a></nav>
 </div></header>
 <main class="wrap">
 <section><h2>怎样安装</h2>
@@ -26,13 +26,17 @@
 <li>解压 ZIP，把「覆盖到游戏目录」里的全部内容复制到 <code>Elements Destiny.exe</code> 旁，合并并覆盖。</li>
 <li>打开 <b>System → General → Language</b>。覆盖版选 <b>English</b>，三语言版选 <b>简体中文</b>。三语言版已包含插件，首次启动可能稍慢。</li></ol>
 </section>
+<section><h2>本次更新</h2><p>汉化包含菜单、剧情对白、任务、物品、技能、状态和解谜提示等文字。</p><p>补上「巨型钻石」的名称和说明。根据新版效果改写「压制护符」的说明，修正弗里茨的徽章、笔记中的地点和第九章推箱子的提示。保留官方本次的战斗调整。</p>
+<details><summary>此前的汉化改动（已包含）</summary><p>校订剧情对白、旅店闲聊和任务提示。推石块时，提示会说明要把石块推进对应的坑里。「熟练度」改为「灵巧」，相关装备和技能说明也一并调整。</p><p>补译「轻松逃跑」、路牌和解谜提示，补齐字形。「谵妄」改为「恍惚」。</p><p>写清莉娅「电荷吸引」的效果。正极回 HP，负极回 TP，磁场两者都回。修正部分敌人技能的属性积累和解除条件。战斗数值没有改动。</p></details></section>
 <section><h2>常见问题</h2>
-<details><summary>没看到中文怎么办？</summary><p>覆盖版请选 English。三语言版请确认 <code>winhttp.dll</code> 和 <code>Elements Destiny.exe</code> 在同一层，两版都应能在标题画面看到「新游戏」。</p></details>
-<details><summary>怎么还原或换另一版？</summary><p>退出游戏，放回安装前的备份，或在 Steam 验证完整性。三语言版还要移走本补丁新增的 <code>BepInEx</code>、<code>dotnet</code>、<code>winhttp.dll</code>、<code>.doorstop_version</code> 和 <code>doorstop_config.ini</code>。和其他模组共用的文件请从备份恢复。</p></details>
-<details><summary>覆盖安装后有问题怎么办？</summary><p>先按上面的方法移走新增插件。在 Steam 库右键游戏，选「属性 → 已安装文件 → 验证游戏文件的完整性」。确认游戏版本匹配，再覆盖安装一次。</p></details>
-<details><summary>能继续用原存档吗？</summary><p>补丁不包含存档。建议先备份，确认读档正常后再保存。存档位置见包内说明。</p></details>
+<details><summary>没看到中文怎么办？</summary><p>覆盖版选 English。三语言版选「简体中文」，并确认 winhttp.dll 和 Elements Destiny.exe 在同一层。</p></details>
+<details><summary>覆盖安装后出错怎么办？</summary><p>先在 Steam 库右键游戏，选「属性 → 已安装文件 → 验证游戏文件的完整性」。确认游戏是 1.0.37 后，再覆盖安装一次。</p></details>
+<details><summary>能继续用原存档吗？</summary><p>补丁不含存档。建议先备份，确认读档正常后再保存。存档位置见包内说明。</p></details>
+<details><summary>怎么还原或换另一版？</summary><p>退出游戏，恢复同版本的备份，或在 Steam 验证游戏文件完整性。三语言版还需移走本补丁新增的 BepInEx、dotnet、winhttp.dll、.doorstop_version 和 doorstop_config.ini。与其他模组共用的文件请从备份恢复。</p></details>
+<details><summary>游戏又更新了怎么办？</summary><p>先核对标题画面的版本号。若已高于 1.0.37，请先看发布页的适用说明，避免把旧文件覆盖回去。</p></details>
 </section>
-<section><h2>更新内容</h2><p>校订剧情对白、旅店闲聊和任务提示。推石块时，提示会说明要把石块推进对应的坑里。「熟练度」改为「灵巧」，相关装备和技能说明也一并调整。</p><p>补译「轻松逃跑」、路牌和解谜提示，补齐字形。「谵妄」改为「恍惚」。</p><p>写清莉娅「电荷吸引」的效果。正极回 HP，负极回 TP，磁场两者都回。修正部分敌人技能的属性积累和解除条件。战斗数值没有改动。</p><p class="faint">已核对安装文件和还原结果，未逐章通关。<a href="https://github.com/TianGetsuKin/elements-destiny-zh/blob/main/VERIFY.md">查看核对记录</a></p></section>
+<section><h2>适用版本与测试范围</h2><p>Steam Build 27616243 和 27628613 的 Windows 文件相同。Windows 无窗口测试中，两版均读到中文主菜单，三语言版重启后仍选中简体中文。本轮未检查画面排版、读档和实战，Steam Deck 尚未实测。</p>
+<p><a href="https://github.com/TianGetsuKin/elements-destiny-zh/blob/r25/VERIFY.md">查看核对记录</a></p></section>
 </main>
-<footer class="wrap"><p>原汉化由 <a href="https://www.bilibili.com/video/BV1y2ChzWEJC/">aaaewawea</a> 制作。本补丁沿用原译稿、字体和排版，TianGetsuKin 使用 AI 辅助对照英文和德文校订。 字体及插件许可随包附上。</p><nav><a href="https://github.com/TianGetsuKin/elements-destiny-zh/issues">反馈问题</a><a href="https://github.com/TianGetsuKin/elements-destiny-zh/releases">GitHub 发布页</a></nav></footer>
+<footer class="wrap"><p>原汉化由 <a href="https://www.bilibili.com/video/BV1y2ChzWEJC/">aaaewawea</a> 制作。TianGetsuKin 沿用原译稿、字体和排版，使用 AI 辅助对照英德文校订。字体和插件许可随包附上。</p><nav><a href="https://github.com/TianGetsuKin/elements-destiny-zh/issues">反馈问题</a><a href="https://github.com/TianGetsuKin/elements-destiny-zh/releases">GitHub 发布页</a></nav></footer>
 </body></html>
